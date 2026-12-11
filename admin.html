@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kiln & Clay admin dashboard — demonstration only." />
+  <meta name="robots" content="noindex" />
+  <title>Admin — Kiln &amp; Clay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230F1B36'/%3E%3Ctext x='16' y='22' font-family='serif' font-size='16' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-main">Skip to content</a>
+
+  <!-- ============ LOGIN VIEW ============ -->
+  <section class="auth-view" id="authView" aria-labelledby="auth-title">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="#0F1B36" stroke-width="2"/>
+            <path d="M12 14 Q20 8 28 14 L26 28 Q20 32 14 28 Z" fill="#D87355"/>
+          </svg>
+        </span>
+        <span class="logo-text">Kiln &amp; Clay</span>
+      </div>
+      <h1 class="auth-title" id="auth-title">Studio Admin</h1>
+      <p class="auth-sub">Sign in to manage products and journal posts.</p>
+
+      <div class="auth-warning" role="note">
+        <strong>Demonstration only.</strong> This login stores a flag in your browser's
+        localStorage and is <em>not</em> production-secure authentication. Do not reuse
+        real passwords.
+      </div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="form-field">
+          <label for="loginUser">Username</label>
+          <input type="text" id="loginUser" name="username" autocomplete="username"
+                 required minlength="2" placeholder="admin" />
+          <span class="field-error" id="userError" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" name="password" autocomplete="current-password"
+                 required minlength="4" placeholder="••••••" />
+          <span class="field-error" id="passError" hidden></span>
+        </div>
+        <p class="form-hint">Demo credentials — <code>admin</code> / <code>ceramics</code></p>
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+          <span class="btn-label">Sign in</span>
+        </button>
+        <p class="form-error" id="loginError" hidden></p>
+      </form>
+
+      <p class="auth-back"><a href="index.html">&larr; Back to site</a></p>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD VIEW ============ -->
+  <div class="dashboard-view" id="dashboardView" hidden>
+    <aside class="dash-sidebar">
+      <div class="dash-brand">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="28" height="28">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="#D3BBA3" stroke-width="2"/>
+            <path d="M12 14 Q20 8 28 14 L26 28 Q20 32 14 28 Z" fill="#D87355"/>
+          </svg>
+        </span>
+        <span class="dash-brand-text">Kiln &amp; Clay</span>
+      </div>
+      <nav class="dash-nav" aria-label="Dashboard">
+        <button class="dash-nav-btn active" data-tab="products" aria-current="page">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Products
+        </button>
+        <button class="dash-nav-btn" data-tab="microblog">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h16v10H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Journal
+        </button>
+      </nav>
+      <div class="dash-sidebar-footer">
+        <a href="index.html" class="dash-link">View site &rarr;</a>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="dash-main" id="admin-main">
+      <header class="dash-header">
+        <div>
+          <h1 class="dash-title" id="dashTitle">Products</h1>
+          <p class="dash-sub" id="dashSub">Create, edit and remove pieces from the collection.</p>
+        </div>
+        <button class="btn btn-primary" id="newItemBtn">+ New</button>
+      </header>
+
+      <!-- Status banner -->
+      <div class="dash-banner" id="dashBanner" hidden></div>
+
+      <!-- Products tab -->
+      <section class="dash-tab" id="tab-products" aria-label="Products">
+        <div class="dash-toolbar">
+          <input type="search" id="productSearch" class="search-input"
+                 placeholder="Search products…" aria-label="Search products" />
+          <span class="dash-count" id="productCount">0 items</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="productsTable">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Category</th>
+                <th scope="col">Price</th>
+                <th scope="col">Stock</th>
+                <th scope="col" class="col-actions"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="productsBody" aria-live="polite" aria-busy="true"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="productsEmpty" hidden>
+          <p>No products yet. Create your first piece.</p>
+        </div>
+      </section>
+
+      <!-- Microblog tab -->
+      <section class="dash-tab" id="tab-microblog" hidden aria-label="Journal">
+        <div class="dash-toolbar">
+          <input type="search" id="postSearch" class="search-input"
+                 placeholder="Search journal…" aria-label="Search journal posts" />
+          <span class="dash-count" id="postCount">0 posts</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="postsTable">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Date</th>
+                <th scope="col">Excerpt</th>
+                <th scope="col" class="col-actions"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="postsBody" aria-live="polite" aria-busy="true"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="postsEmpty" hidden>
+          <p>No journal posts yet. Share a studio update.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ MODAL (shared CRUD form) ============ -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal">
+      <header class="modal-header">
+        <h2 class="modal-title" id="modalTitle">New item</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close dialog">&times;</button>
+      </header>
+      <form id="modalForm" class="modal-form" novalidate>
+        <div id="modalFields"></div>
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="modalCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="modalSave">Save</button>
+        </footer>
+        <p class="form-error" id="modalError" hidden></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ CONFIRM DIALOG ============ -->
+  <div class="modal-overlay" id="confirmOverlay" hidden>
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <header class="modal-header">
+        <h2 class="modal-title" id="confirmTitle">Confirm delete</h2>
+      </header>
+      <div class="modal-body">
+        <p id="confirmText">Delete this item? This cannot be undone.</p>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Delete</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/store.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

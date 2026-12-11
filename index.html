@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kiln & Clay — handcrafted ceramics made in small batches. Shop artisan mugs, bowls, vases and tableware designed for everyday rituals." />
+  <meta name="theme-color" content="#D3BBA3" />
+  <title>Kiln & Clay — Handcrafted Ceramics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23D87355'/%3E%3Ctext x='16' y='22' font-family='serif' font-size='18' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Skip link for accessibility -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Three.js background canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div id="bg-fallback" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a class="logo" href="#main" aria-label="Kiln and Clay home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="#0F1B36" stroke-width="2"/>
+            <path d="M12 14 Q20 8 28 14 L26 28 Q20 32 14 28 Z" fill="#D87355"/>
+          </svg>
+        </span>
+        <span class="logo-text">Kiln &amp; Clay</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#products">Shop</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#updates">Journal</a></li>
+          <li><a href="admin.html" class="nav-admin-link" aria-label="Admin dashboard">Admin</a></li>
+          <li class="nav-cta-item"><a href="#products" class="btn btn-primary nav-cta">Shop the Collection</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Handmade in small batches</p>
+          <h1 class="hero-title">Ceramics for the<br/>everyday ritual.</h1>
+          <p class="hero-sub">Each piece is wheel-thrown and glazed by hand in our studio. Slow craft, honest materials, objects that age with you.</p>
+          <p class="hero-sub">No mass production. Just clay, fire, and patience.</p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary">Shop the Collection</a>
+            <a href="#about" class="btn btn-ghost">Our Story</a>
+          </div>
+          <div class="hero-meta" aria-label="Studio stats">
+            <div class="hero-meta-item"><strong>1,200+</strong><span>pieces thrown</span></div>
+            <div class="hero-meta-item"><strong>14</strong><span>glaze recipes</span></div>
+            <div class="hero-meta-item"><strong>100%</strong><span>handmade</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-mockup" aria-hidden="true">
+            <!-- Product mockup illustration -->
+            <svg viewBox="0 0 320 360" class="hero-svg" role="img" aria-label="Illustration of a handcrafted vase">
+              <defs>
+                <linearGradient id="vaseGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E8C9A8"/>
+                  <stop offset="100%" stop-color="#8B865C"/>
+                </linearGradient>
+                <linearGradient id="mugGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#D87355"/>
+                  <stop offset="100%" stop-color="#B85A3E"/>
+                </linearGradient>
+                <radialGradient id="bowlGrad" cx="0.5" cy="0.3" r="0.7">
+                  <stop offset="0%" stop-color="#F0E4D2"/>
+                  <stop offset="100%" stop-color="#8B865C"/>
+                </radialGradient>
+              </defs>
+              <!-- vase -->
+              <ellipse cx="160" cy="60" rx="34" ry="10" fill="#0F1B36" opacity="0.12"/>
+              <path d="M140 70 Q130 90 128 130 Q120 200 150 280 Q160 300 170 280 Q200 200 192 130 Q190 90 180 70 Z" fill="url(#vaseGrad)" stroke="#0F1B36" stroke-width="1.5" opacity="0.95"/>
+              <path d="M150 110 Q160 108 170 110" stroke="#0F1B36" stroke-width="1" fill="none" opacity="0.4"/>
+              <!-- mug -->
+              <rect x="40" y="200" width="70" height="80" rx="8" fill="url(#mugGrad)" stroke="#0F1B36" stroke-width="1.5"/>
+              <path d="M110 215 Q130 215 130 240 Q130 265 110 265" fill="none" stroke="#0F1B36" stroke-width="3"/>
+              <ellipse cx="75" cy="200" rx="35" ry="6" fill="#0F1B36" opacity="0.2"/>
+              <!-- bowl -->
+              <ellipse cx="250" cy="270" rx="55" ry="14" fill="#0F1B36" opacity="0.15"/>
+              <path d="M195 250 Q200 310 250 312 Q300 310 305 250 Z" fill="url(#bowlGrad)" stroke="#0F1B36" stroke-width="1.5"/>
+              <ellipse cx="250" cy="252" rx="55" ry="10" fill="#3a3a2a" opacity="0.3"/>
+            </svg>
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              <span>Live kiln load · Dec 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="features section" id="about" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Why Kiln &amp; Clay</p>
+          <h2 class="section-title" id="features-title">Crafted with intention, built to last.</h2>
+        </header>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="20" fill="none" stroke="#8B865C" stroke-width="2"/><path d="M16 28 Q24 36 32 28" fill="none" stroke="#D87355" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="20" r="2" fill="#0F1B36"/><circle cx="30" cy="20" r="2" fill="#0F1B36"/></svg>
+            </div>
+            <h3>Hand-thrown</h3>
+            <p>Every piece starts on the wheel. No two are identical — slight variations celebrate the maker's hand.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40"><path d="M10 24 Q24 10 38 24 Q24 38 10 24 Z" fill="none" stroke="#8B865C" stroke-width="2"/><circle cx="24" cy="24" r="5" fill="#D87355"/></svg>
+            </div>
+            <h3>Lead-free glazes</h3>
+            <p>Food-safe, lead-free glazes mixed in-house from our 14 tested recipes. Safe for daily use and dishwashers.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40"><rect x="10" y="14" width="28" height="24" rx="3" fill="none" stroke="#8B865C" stroke-width="2"/><path d="M16 20 H32 M16 26 H28 M16 32 H24" stroke="#D87355" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Small batches</h3>
+            <p>We fire 40 pieces at a time. When a batch sells out, the next one takes three weeks — never mass-produced.</p>
+          </article>
+        </div>
+
+        <!-- About Us -->
+        <div class="about-block">
+          <div class="about-text">
+            <h2 class="section-title">Our Story</h2>
+            <p>Kiln &amp; Clay began in a converted garage in 2021, with one wheel and a borrowed kiln. What started as a weekend ritual became a studio of three makers shaping clay into objects meant to be held, used, and lived with.</p>
+            <p>We believe the things you use every day deserve the same care as the things you display. A morning coffee tastes different from a cup someone made by hand.</p>
+            <a href="#updates" class="link-arrow">Read the journal <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="about-visual" aria-hidden="true">
+            <div class="about-tile about-tile-1"></div>
+            <div class="about-tile about-tile-2"></div>
+            <div class="about-tile about-tile-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCT SHOWCASE ============ -->
+    <section class="products section section-alt" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">The Collection</p>
+          <h2 class="section-title" id="products-title">Pieces from the latest firing.</h2>
+          <p class="section-sub">Tap a piece for details. Stock reflects the current batch.</p>
+        </header>
+        <div class="products-grid" id="productsGrid" aria-live="polite" aria-busy="true">
+          <!-- loading skeleton -->
+          <div class="skeleton-card" aria-hidden="true"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+        </div>
+        <p class="error-msg" id="productsError" hidden>Could not load products. Please refresh the page.</p>
+      </div>
+    </section>
+
+    <!-- ============ MICROBLOG / UPDATES ============ -->
+    <section class="updates section" id="updates" aria-labelledby="updates-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Studio Journal</p>
+          <h2 class="section-title" id="updates-title">Latest from the workshop.</h2>
+        </header>
+        <div class="updates-grid" id="updatesGrid" aria-live="polite" aria-busy="true">
+          <div class="skeleton-card" aria-hidden="true"><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-line"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-line"></div></div>
+        </div>
+        <p class="error-msg" id="updatesError" hidden>Could not load updates.</p>
+      </div>
+    </section>
+
+    <!-- ============ SOCIAL PROOF ============ -->
+    <section class="testimonials section section-alt" aria-labelledby="testimonials-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Kind Words</p>
+          <h2 class="section-title" id="testimonials-title">What people say.</h2>
+          <p class="section-sub demo-note">Demonstration testimonials — not verified customer reviews.</p>
+        </header>
+        <div class="testimonials-grid">
+          <figure class="testimonial-card">
+            <blockquote>"My morning routine completely changed. The weight of that mug in my hands makes me slow down. It's the best $40 I've spent on myself."</blockquote>
+            <figcaption>
+              <span class="t-avatar" style="background:#D87355" aria-hidden="true">M</span>
+              <span class="t-meta"><strong>Maya R.</strong><span>Ceramic collector, Portland</span></span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial-card">
+            <blockquote>"I bought the ramen bowl set as a wedding gift. The couple texted me a photo of every meal they've eaten from them since. Gorgeous, functional, personal."</blockquote>
+            <figcaption>
+              <span class="t-avatar" style="background:#8B865C" aria-hidden="true">D</span>
+              <span class="t-meta"><strong>Devon K.</strong><span>Interior designer, Austin</span></span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial-card">
+            <blockquote>"The glaze variation between pieces is exactly what I wanted. You can tell a person made these. They've replaced everything else in my cupboard."</blockquote>
+            <figcaption>
+              <span class="t-avatar" style="background:#0F1B36" aria-hidden="true">S</span>
+              <span class="t-meta"><strong>Sana L.</strong><span>Home cook, Brooklyn</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">Kiln &amp; Clay</span>
+        <p class="footer-tag">Handcrafted ceramics, fired in small batches since 2021.</p>
+        <p class="footer-contact">
+          Studio: 142 Maker's Lane, Portland, OR<br/>
+          Email: hello@kilnandclay.example<br/>
+          Sat–Sun 10–4, or by appointment
+        </p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#products">Shop</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#updates">Journal</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav" aria-label="Support">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#products">Shipping</a></li>
+          <li><a href="#products">Care guide</a></li>
+          <li><a href="mailto:hello@kilnandclay.example">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Kiln &amp; Clay. All pieces handmade. Demonstration site — not a real store.</p>
+      <p class="footer-credits">Built with vanilla JS &amp; Three.js</p>
+    </div>
+  </footer>
+
+  <!-- Three.js from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/three-bg.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
